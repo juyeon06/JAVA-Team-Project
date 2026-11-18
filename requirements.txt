@@ -1,0 +1,5 @@
+selenium>=4.40,<5
+undetected-chromedriver==3.5.5
+# undetected-chromedriver 3.5.5 imports distutils, removed from Python 3.12+.
+setuptools>=80
+Pillow>=11,<13
