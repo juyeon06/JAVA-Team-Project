@@ -1,11 +1,11 @@
 .env
 .env.*
-crawl_data/
 browser_profile/
 work/
 __pycache__/
 .venv/
 *.db
+!crawl_data/**/*.db
 *.db-journal
 *.db-wal
 *.db-shm

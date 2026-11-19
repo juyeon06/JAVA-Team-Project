@@ -1,0 +1,8 @@
+DB 저장 위치: D:\Study\JAVA프로젝트\DgnCrawl\crawl_data\20261118T141604_782728Z\products.db
+수집 조건: 통합 검색 / 검색 지역 서초동 (인근 매물 포함) / 목록·상세 가격 500,000원 이상 / 전체 합계 80개
+수집 성공 기준: 30개 이상 (목표 수량까지 수집 시도)
+Chrome 드라이버: undetected-chromedriver 3.5.5
+Chrome 프로필: D:\Study\JAVA프로젝트\DgnCrawl\browser_profile
+검색 1/8: 아이폰 17 256GB / 통합 검색 목록에서 500,000원 이상 확인
+메인 페이지 접속: https://www.daangn.com/kr/
+수집 중단: RuntimeError: 메인 검색창 입력: 화면 이동 또는 검색창 상태를 확인하지 못했습니다.

@@ -7,10 +7,10 @@ import re
 from urllib.parse import parse_qs, unquote, urljoin, urlparse
 from urllib.request import Request, build_opener
 
-from .database import save_product
+from .database import save_product  
 from .control import RunControl
 from .llm import NoRedirect
-from .targets import (MIN_PRICE_KRW, TOTAL_LIMIT, classify_article,
+from .targets import (MIN_PRICE_KRW, MIN_SUCCESS_COUNT, TOTAL_LIMIT, classify_article,
                       normalize, parse_price, phone_accessory_reason, target_searches)
 
 HOME_URL = "https://www.daangn.com/kr/"
@@ -495,8 +495,12 @@ def crawl(db, run_dir, limit=TOTAL_LIMIT, headless=False, report=print, control=
             stored_ids.add(product['source_id'])
             saved += 1
             report(f"저장 {saved}/{limit}: {product['model']} {product['option_name']} / {product['price_krw']:,}원 | {title} | {url}")
-        status = 'complete' if saved == limit else 'shortfall'
-        note = f'목표 {limit}개, 저장 {saved}개. 서초동 검색 결과의 인근 매물도 포함하며, 다른 모델이나 중복으로 수량을 채우지 않습니다.'
+        # --limit 1 같은 소량 실행은 지정한 목표를 채우면 성공으로 처리합니다.
+        minimum_count = min(MIN_SUCCESS_COUNT, limit)
+        status = 'complete' if saved >= minimum_count else 'shortfall'
+        result = '수집 성공' if status == 'complete' else '최소 성공 수량 미달'
+        note = (f'목표 {limit}개, 저장 {saved}개 / 성공 기준 {minimum_count}개 이상: {result}. '
+                '서초동 검색 결과의 인근 매물도 포함하며, 다른 모델이나 중복으로 수량을 채우지 않습니다.')
     except BaseException as error:
         status = 'failed'
         note = f'수집 중단: {type(error).__name__}: {str(error)[:250]}'

@@ -6,7 +6,8 @@ from decimal import Decimal, InvalidOperation
 
 
 # 여기에서 수집할 물품과 옵션을 수정합니다.
-TOTAL_LIMIT = 30  # 모든 검색어를 합쳐 중복 제거 후 최대 30개.
+TOTAL_LIMIT = 80  # 모든 검색어를 합쳐 중복 제거 후 최대 80개.
+MIN_SUCCESS_COUNT = 30  # 목표까지 시도하되, 최소 30개면 수집 성공.
 MIN_PRICE_KRW = 500_000  # 모든 모델에 적용. 정확히 50만 원인 상품도 포함합니다.
 SEARCH_INTERVAL_SECONDS = 3
 TARGET_PRODUCTS = [

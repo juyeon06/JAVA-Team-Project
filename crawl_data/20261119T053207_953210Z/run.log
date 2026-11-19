@@ -1,0 +1,61 @@
+DB 저장 위치: D:\Study\JAVA프로젝트\DgnCrawl\crawl_data\20261119T053207_953210Z\products.db
+수집 조건: 통합 검색 / 검색 지역 서초동 (인근 매물 포함) / 목록·상세 가격 500,000원 이상 / 전체 합계 80개
+수집 성공 기준: 30개 이상 (목표 수량까지 수집 시도)
+Chrome 드라이버: undetected-chromedriver 3.5.5
+Chrome 프로필: D:\Study\JAVA프로젝트\DgnCrawl\browser_profile
+검색 1/8: 아이폰 17 256GB / 통합 검색 목록에서 500,000원 이상 확인
+메인 페이지 접속: https://www.daangn.com/kr/
+메인 검색창: 아이폰 17 256GB 입력 → 검색 클릭
+검색 화면 이동 완료: 통합 검색 결과 유지 (카테고리 이동·웹 가격 필터 없음)
+현재 지역 선택: 충청남도 아산시 배방읍
+지역 선택: 서초동 클릭 → 화면 갱신 대기
+지역 설정 완료: 서울특별시 서초구 서초동 (새로고침 후 확인)
+후보 추가: 아이폰 17 자급제 라벤더 256 | 역삼동 | 920,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EC%9E%90%EA%B8%89%EC%A0%9C-%EB%9D%BC%EB%B2%A4%EB%8D%94-256-gdm6vhwydsyg/
+후보 추가: 아이폰 17 256 라벤더 (기스,하자×) | 서초동 | 900,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-256-%EB%9D%BC%EB%B2%A4%EB%8D%94-%EA%B8%B0%EC%8A%A4-%ED%95%98%EC%9E%90-a4j35nb4wkfw/
+후보 추가: 아이폰 17 라벤더 256 | 서초동 | 922,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%9D%BC%EB%B2%A4%EB%8D%94-256-fdc85xx59gyq/
+후보 추가: 아이폰 17 라벤더 256GB | 양재1동 | 950,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%9D%BC%EB%B2%A4%EB%8D%94-256gb-2fo71531g2wu/
+후보 추가: 아이폰 17 화이트 256GB | 역삼동 | 880,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%ED%99%94%EC%9D%B4%ED%8A%B8-256gb-k5rin7i1z9iz/
+후보 추가: 아이폰17 256G 블랙 100% | 논현동 | 890,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-256g-%EB%B8%94%EB%9E%99-100-pxsk7pbsizij/
+후보 추가: 아이폰 17 라벤더 256 풀박 s급 | 논현동 | 920,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%9D%BC%EB%B2%A4%EB%8D%94-256-%ED%92%80%EB%B0%95-s%EA%B8%89-miwzoo37fufk/
+후보 추가: 아이폰17 미스트 블루 256gb 풀박스 | 방배동 | 920,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-%EB%AF%B8%EC%8A%A4%ED%8A%B8-%EB%B8%94%EB%A3%A8-256gb-%ED%92%80%EB%B0%95%EC%8A%A4-2dpfmrkc2bsz/
+후보 추가: 아이폰 17 화이트 256gb | 신사동 | 890,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%ED%99%94%EC%9D%B4%ED%8A%B8-256gb-9jv7ngzwsfmz/
+후보 추가: 아이폰 17 미스트 블루 256 GB (풀박스 + 기타) | 개포1동 | 920,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%AF%B8%EC%8A%A4%ED%8A%B8-%EB%B8%94%EB%A3%A8-256-gb-%ED%92%80%EB%B0%95%EC%8A%A4-%EA%B8%B0%ED%83%80-twsijuunckk2/
+후보 추가: 아이폰17 256g 블랙 상태a급 판매합니다 | 논현동 | 850,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-256g-%EB%B8%94%EB%9E%99-%EC%83%81%ED%83%9Ca%EA%B8%89-%ED%8C%90%EB%A7%A4%ED%95%A9%EB%8B%88%EB%8B%A4-yhqw3wxtbcwy/
+후보 추가: 아이폰 17 블랙 256GB 풀박스 | 개포1동 | 950,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%B8%94%EB%9E%99-256gb-%ED%92%80%EB%B0%95%EC%8A%A4-j287zscnr7q1/
+통합 검색: 표시 상품 12개 / 500,000원 이상 상세 확인 후보 12개
+검색 2/8: 아이폰 17 512GB / 통합 검색 목록에서 500,000원 이상 확인
+메인 페이지 접속: https://www.daangn.com/kr/
+메인 검색창: 아이폰 17 512GB 입력 → 검색 클릭
+검색 화면 이동 완료: 통합 검색 결과 유지 (카테고리 이동·웹 가격 필터 없음)
+현재 지역 선택: 서울특별시 서초구 서초동
+지역 확인 완료: 서울특별시 서초구 서초동
+후보 추가: 아이폰17 화이트 512GB 풀박스 | 삼성동 | 1,090,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-%ED%99%94%EC%9D%B4%ED%8A%B8-512gb-%ED%92%80%EB%B0%95%EC%8A%A4-tqrv3zht3nvz/
+후보 추가: ‼️‼️애플 아이폰 17 블랙 512기가 단순 개봉 SSSS급‼️‼️ | 역삼동 | 1,300,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%B8%94%EB%9E%99-512%EA%B8%B0%EA%B0%80-%EB%8B%A8%EC%88%9C-%EA%B0%9C%EB%B4%89-ssss%EA%B8%89-c2upiex156wr/
+후보 추가: 아이폰 17 512GB 블랙 자급제 풀세트 | 서초2동 | 1,050,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-512gb-%EB%B8%94%EB%9E%99-%EC%9E%90%EA%B8%89%EC%A0%9C-%ED%92%80%EC%84%B8%ED%8A%B8-6gsefdnqgd93/
+후보 추가: 아이폰 17 512GB 화이트_새상품 자급제 | 서초동 | 1,600,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-512gb-%ED%99%94%EC%9D%B4%ED%8A%B8-%EC%83%88%EC%83%81%ED%92%88-%EC%9E%90%EA%B8%89%EC%A0%9C-ug8n6m56uh8e/
+후보 추가: 아이폰 17 미스트블루 512GB 풀박스 | 잠원동 | 1,000,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%AF%B8%EC%8A%A4%ED%8A%B8%EB%B8%94%EB%A3%A8-512gb-%ED%92%80%EB%B0%95%EC%8A%A4-rfbdjf82xt2k/
+후보 추가: 아이폰 17 512GB 화이트_자급제 새상품 | 압구정동 | 1,600,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-512gb-%ED%99%94%EC%9D%B4%ED%8A%B8-%EC%9E%90%EA%B8%89%EC%A0%9C-%EC%83%88%EC%83%81%ED%92%88-syf76wh7ooux/
+후보 추가: 아이폰17 512g 블랙 배터리92 정상해지 공기계 판매합니다 | 논현동 | 950,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-512g-%EB%B8%94%EB%9E%99-%EB%B0%B0%ED%84%B0%EB%A6%AC92-%EC%A0%95%EC%83%81%ED%95%B4%EC%A7%80-%EA%B3%B5%EA%B8%B0%EA%B3%84-%ED%8C%90%EB%A7%A4%ED%95%A9%EB%8B%88%EB%8B%A4-f4w9cun9447y/
+목록 제외: 휴대폰 액세서리 판매 (제목) | 아이폰 17 프로 실버 맥세이프 케이스 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%ED%94%84%EB%A1%9C-%EC%8B%A4%EB%B2%84-%EB%A7%A5%EC%84%B8%EC%9D%B4%ED%94%84-%EC%BC%80%EC%9D%B4%EC%8A%A4-tgafv5cmubgp/
+후보 추가: 아이폰 17 512GB 풀박스 | 서초동 | 1,000,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-512gb-%ED%92%80%EB%B0%95%EC%8A%A4-5c8dba5m7g11/
+후보 추가: 아이폰 17 512GB 회이트 자급제 미개봉 | 사당제4동 | 1,550,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-512gb-%ED%9A%8C%EC%9D%B4%ED%8A%B8-%EC%9E%90%EA%B8%89%EC%A0%9C-%EB%AF%B8%EA%B0%9C%EB%B4%89-zoj3h63416d8/
+후보 추가: 아이폰 17 블랙 팝니다 | 역삼동 | 1,050,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%B8%94%EB%9E%99-%ED%8C%9D%EB%8B%88%EB%8B%A4-m46h4xekdp35/
+후보 추가: 아이폰17 512GB 미스트블루 미국(카메라무음) 팝니다. | 논현1동 | 1,250,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-512gb-%EB%AF%B8%EC%8A%A4%ED%8A%B8%EB%B8%94%EB%A3%A8-%EB%AF%B8%EA%B5%AD-%EC%B9%B4%EB%A9%94%EB%9D%BC%EB%AC%B4%EC%9D%8C-%ED%8C%9D%EB%8B%88%EB%8B%A4-y5bn6fwxi1vi/
+통합 검색: 표시 상품 12개 / 500,000원 이상 상세 확인 후보 11개
+검색 3/8: 아이폰 17 프로 256GB / 통합 검색 목록에서 500,000원 이상 확인
+메인 페이지 접속: https://www.daangn.com/kr/
+메인 검색창: 아이폰 17 프로 256GB 입력 → 검색 클릭
+검색 화면 이동 완료: 통합 검색 결과 유지 (카테고리 이동·웹 가격 필터 없음)
+현재 지역 선택: 서울특별시 서초구 서초동
+지역 확인 완료: 서울특별시 서초구 서초동
+통합 검색: 표시 상품 0개 / 500,000원 이상 상세 확인 후보 0개
+검색 4/8: 아이폰 17 프로 512GB / 통합 검색 목록에서 500,000원 이상 확인
+메인 페이지 접속: https://www.daangn.com/kr/
+메인 검색창: 아이폰 17 프로 512GB 입력 → 검색 클릭
+검색 화면 이동 완료: 통합 검색 결과 유지 (카테고리 이동·웹 가격 필터 없음)
+현재 지역 선택: 서울특별시 서초구 서초동
+지역 확인 완료: 서울특별시 서초구 서초동
+통합 검색: 표시 상품 0개 / 500,000원 이상 상세 확인 후보 0개
+검색 5/8: 아이폰 17 프로 1TB / 통합 검색 목록에서 500,000원 이상 확인
+메인 페이지 접속: https://www.daangn.com/kr/
+수집 중단: RuntimeError: 메인 검색창 입력: 화면 이동 또는 검색창 상태를 확인하지 못했습니다.
