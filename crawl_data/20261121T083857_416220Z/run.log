@@ -1,0 +1,141 @@
+DB 저장 위치: D:\Download\dgn_1\JAVA-Team-Project-first_complete_crawl\crawl_data\20261121T083857_416220Z\products.db
+수집 조건: 통합 검색 / 검색 지역 서초동 (인근 매물 포함) / 목록·상세 가격 500,000원 이상 / 전체 합계 80개
+수집 성공 기준: 30개 이상 (목표 수량까지 수집 시도)
+Chrome 드라이버: undetected-chromedriver 3.5.5
+Chrome 프로필: D:\Download\dgn_1\JAVA-Team-Project-first_complete_crawl\browser_profile
+설치된 Chrome 158.0.8127.37 / 요청할 ChromeDriver 주 버전 158
+검색 1/8: 아이폰 17 256GB / 통합 검색 목록에서 500,000원 이상 확인
+메인 페이지 접속: https://www.daangn.com/kr/
+메인 검색창: 아이폰 17 256GB 입력 → 검색 클릭
+검색 화면 이동 완료: 통합 검색 결과 유지 (카테고리 이동·웹 가격 필터 없음)
+현재 지역 선택: 경기도 용인시 수지구 성복동
+지역 선택: 서초동 클릭 → 화면 갱신 대기
+지역 설정 완료: 서울특별시 서초구 서초동 (새로고침 후 확인)
+후보 추가: 애플 아이폰 17 화이트 256GB 96프로 | 도곡2동 | 850,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%ED%8F%B0-17-%ED%99%94%EC%9D%B4%ED%8A%B8-256gb-96%ED%94%84%EB%A1%9C-crwp71t64c14/
+후보 추가: 아이폰17 화이트컬러 256gb | 신사동 | 880,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-%ED%99%94%EC%9D%B4%ED%8A%B8%EC%BB%AC%EB%9F%AC-256gb-78f4np9m3tbt/
+후보 추가: 아이폰 17 256GB | 논현동 | 850,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-256gb-v7cxtwi2veie/
+후보 추가: 아이폰 17 화이트 256GB | 역삼동 | 870,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%ED%99%94%EC%9D%B4%ED%8A%B8-256gb-k5rin7i1z9iz/
+후보 추가: (리퍼 미사용) 아이폰17 256GB 실버 | 삼성1동 | 1,000,000원 | https://www.daangn.com/kr/buy-sell/%EB%A6%AC%ED%8D%BC-%EB%AF%B8%EC%82%AC%EC%9A%A9-%EC%95%84%EC%9D%B4%ED%8F%B017-256gb-%EC%8B%A4%EB%B2%84-69qucwg62v5t/
+후보 추가: 아이폰 17 라벤더 256GB | 양재1동 | 940,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%9D%BC%EB%B2%A4%EB%8D%94-256gb-2fo71531g2wu/
+후보 추가: 아이폰17 화이트 256자급제 풀박스 | 삼성동 | 930,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-%ED%99%94%EC%9D%B4%ED%8A%B8-256%EC%9E%90%EA%B8%89%EC%A0%9C-%ED%92%80%EB%B0%95%EC%8A%A4-curq7yqduhft/
+후보 추가: [자급제/풀박스] 아이폰 17 블랙 256GB 거의 새것 배터리95% | 삼성동 | 950,000원 | https://www.daangn.com/kr/buy-sell/%EC%9E%90%EA%B8%89%EC%A0%9C-%ED%92%80%EB%B0%95%EC%8A%A4-%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%B8%94%EB%9E%99-256gb-%EA%B1%B0%EC%9D%98-%EC%83%88%EA%B2%83-%EB%B0%B0%ED%84%B0%EB%A6%AC95-mcqzs6opoxcr/
+후보 추가: 아이폰17 블랙 256 (배터리 92%) | 서초2동 | 1,000,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-%EB%B8%94%EB%9E%99-256-%EB%B0%B0%ED%84%B0%EB%A6%AC-92-uko9pfp5vuun/
+후보 추가: 애플 아이폰 17 블랙 256GB S급.판매 | 논현동 | 840,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%B8%94%EB%9E%99-256gb-s%EA%B8%89-%ED%8C%90%EB%A7%A4-hujro4e8g54g/
+후보 추가: 아이폰 17 라벤더 256 풀박 s급 | 논현동 | 920,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%9D%BC%EB%B2%A4%EB%8D%94-256-%ED%92%80%EB%B0%95-s%EA%B8%89-miwzoo37fufk/
+후보 추가: 아이폰17 미스트 블루 256gb 풀박스 | 방배동 | 910,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-%EB%AF%B8%EC%8A%A4%ED%8A%B8-%EB%B8%94%EB%A3%A8-256gb-%ED%92%80%EB%B0%95%EC%8A%A4-2dpfmrkc2bsz/
+통합 검색: 표시 상품 12개 / 500,000원 이상 상세 확인 후보 12개
+검색 2/8: 아이폰 17 512GB / 통합 검색 목록에서 500,000원 이상 확인
+메인 페이지 접속: https://www.daangn.com/kr/
+메인 검색창: 아이폰 17 512GB 입력 → 검색 클릭
+검색 화면 이동 완료: 통합 검색 결과 유지 (카테고리 이동·웹 가격 필터 없음)
+현재 지역 선택: 서울특별시 서초구 서초동
+지역 확인 완료: 서울특별시 서초구 서초동
+후보 추가: 아이폰17 화이트 512GB 풀박스 | 삼성동 | 1,090,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-%ED%99%94%EC%9D%B4%ED%8A%B8-512gb-%ED%92%80%EB%B0%95%EC%8A%A4-tqrv3zht3nvz/
+후보 추가: ‼️‼️애플 아이폰 17 블랙 512기가 단순 개봉 SSSS급‼️‼️ | 역삼동 | 1,300,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%B8%94%EB%9E%99-512%EA%B8%B0%EA%B0%80-%EB%8B%A8%EC%88%9C-%EA%B0%9C%EB%B4%89-ssss%EA%B8%89-c2upiex156wr/
+후보 추가: 아이폰17그린 512 자급제 풀박스 | 삼성동 | 970,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017%EA%B7%B8%EB%A6%B0-512-%EC%9E%90%EA%B8%89%EC%A0%9C-%ED%92%80%EB%B0%95%EC%8A%A4-gvwqi8nqivxb/
+후보 추가: 아이폰 17 512GB 블랙 자급제 풀세트 | 서초2동 | 1,050,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-512gb-%EB%B8%94%EB%9E%99-%EC%9E%90%EA%B8%89%EC%A0%9C-%ED%92%80%EC%84%B8%ED%8A%B8-6gsefdnqgd93/
+후보 추가: 아이폰 17 미스트블루 512GB 풀박스 | 잠원동 | 1,000,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%AF%B8%EC%8A%A4%ED%8A%B8%EB%B8%94%EB%A3%A8-512gb-%ED%92%80%EB%B0%95%EC%8A%A4-rfbdjf82xt2k/
+후보 추가: 아이폰17 512GB 미스트블루 SS급 | 역삼1동 | 1,180,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-512gb-%EB%AF%B8%EC%8A%A4%ED%8A%B8%EB%B8%94%EB%A3%A8-ss%EA%B8%89-8gh9u9vuo5xz/
+후보 추가: 아이폰17 512g 블랙 배터리92 정상해지 공기계 판매합니다 | 논현동 | 950,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-512g-%EB%B8%94%EB%9E%99-%EB%B0%B0%ED%84%B0%EB%A6%AC92-%EC%A0%95%EC%83%81%ED%95%B4%EC%A7%80-%EA%B3%B5%EA%B8%B0%EA%B3%84-%ED%8C%90%EB%A7%A4%ED%95%A9%EB%8B%88%EB%8B%A4-f4w9cun9447y/
+후보 추가: 아이폰17 512 그린 자급제 풀박스 | 논현동 | 970,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-512-%EA%B7%B8%EB%A6%B0-%EC%9E%90%EA%B8%89%EC%A0%9C-%ED%92%80%EB%B0%95%EC%8A%A4-vwse14fwvsio/
+후보 추가: 아이폰17 512GB 미스트블루 미국(카메라무음) 팝니다. | 논현1동 | 1,180,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-512gb-%EB%AF%B8%EC%8A%A4%ED%8A%B8%EB%B8%94%EB%A3%A8-%EB%AF%B8%EA%B5%AD-%EC%B9%B4%EB%A9%94%EB%9D%BC%EB%AC%B4%EC%9D%8C-%ED%8C%9D%EB%8B%88%EB%8B%A4-y5bn6fwxi1vi/
+후보 추가: 아이폰 17 512GB 화이트_새상품 자급제 | 서초동 | 1,600,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-512gb-%ED%99%94%EC%9D%B4%ED%8A%B8-%EC%83%88%EC%83%81%ED%92%88-%EC%9E%90%EA%B8%89%EC%A0%9C-ug8n6m56uh8e/
+후보 추가: 아이폰 17 512GB 회이트 자급제 미개봉 | 사당제4동 | 1,550,000원 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-512gb-%ED%9A%8C%EC%9D%B4%ED%8A%B8-%EC%9E%90%EA%B8%89%EC%A0%9C-%EB%AF%B8%EA%B0%9C%EB%B4%89-zoj3h63416d8/
+후보 추가: [삽니다] 아이폰17 프로 프로맥스 최고가 매입합니다! | 잠원동 | 1,000,000원 | https://www.daangn.com/kr/buy-sell/%EC%82%BD%EB%8B%88%EB%8B%A4-%EC%95%84%EC%9D%B4%ED%8F%B017-%ED%94%84%EB%A1%9C-%ED%94%84%EB%A1%9C%EB%A7%A5%EC%8A%A4-%EC%B5%9C%EA%B3%A0%EA%B0%80-%EB%A7%A4%EC%9E%85%ED%95%A9%EB%8B%88%EB%8B%A4-vzhmdjb2tv3y/
+통합 검색: 표시 상품 12개 / 500,000원 이상 상세 확인 후보 12개
+검색 3/8: 아이폰 17 프로 256GB / 통합 검색 목록에서 500,000원 이상 확인
+메인 페이지 접속: https://www.daangn.com/kr/
+메인 검색창: 아이폰 17 프로 256GB 입력 → 검색 클릭
+검색 화면 이동 완료: 통합 검색 결과 유지 (카테고리 이동·웹 가격 필터 없음)
+현재 지역 선택: 서울특별시 서초구 서초동
+지역 확인 완료: 서울특별시 서초구 서초동
+통합 검색: 표시 상품 0개 / 500,000원 이상 상세 확인 후보 0개
+검색 4/8: 아이폰 17 프로 512GB / 통합 검색 목록에서 500,000원 이상 확인
+메인 페이지 접속: https://www.daangn.com/kr/
+메인 검색창: 아이폰 17 프로 512GB 입력 → 검색 클릭
+검색 화면 이동 완료: 통합 검색 결과 유지 (카테고리 이동·웹 가격 필터 없음)
+현재 지역 선택: 서울특별시 서초구 서초동
+지역 확인 완료: 서울특별시 서초구 서초동
+통합 검색: 표시 상품 0개 / 500,000원 이상 상세 확인 후보 0개
+검색 5/8: 아이폰 17 프로 1TB / 통합 검색 목록에서 500,000원 이상 확인
+메인 페이지 접속: https://www.daangn.com/kr/
+메인 검색창: 아이폰 17 프로 1TB 입력 → 검색 클릭
+검색 화면 이동 완료: 통합 검색 결과 유지 (카테고리 이동·웹 가격 필터 없음)
+현재 지역 선택: 서울특별시 서초구 서초동
+지역 확인 완료: 서울특별시 서초구 서초동
+통합 검색: 표시 상품 0개 / 500,000원 이상 상세 확인 후보 0개
+검색 6/8: 아이폰 17 프로맥스 256GB / 통합 검색 목록에서 500,000원 이상 확인
+메인 페이지 접속: https://www.daangn.com/kr/
+메인 검색창: 아이폰 17 프로맥스 256GB 입력 → 검색 클릭
+검색 화면 이동 완료: 통합 검색 결과 유지 (카테고리 이동·웹 가격 필터 없음)
+현재 지역 선택: 서울특별시 서초구 서초동
+지역 확인 완료: 서울특별시 서초구 서초동
+통합 검색: 표시 상품 0개 / 500,000원 이상 상세 확인 후보 0개
+검색 7/8: 아이폰 17 프로맥스 512GB / 통합 검색 목록에서 500,000원 이상 확인
+메인 페이지 접속: https://www.daangn.com/kr/
+메인 검색창: 아이폰 17 프로맥스 512GB 입력 → 검색 클릭
+검색 화면 이동 완료: 통합 검색 결과 유지 (카테고리 이동·웹 가격 필터 없음)
+현재 지역 선택: 서울특별시 서초구 서초동
+지역 확인 완료: 서울특별시 서초구 서초동
+통합 검색: 표시 상품 0개 / 500,000원 이상 상세 확인 후보 0개
+검색 8/8: 아이폰 17 프로맥스 1TB / 통합 검색 목록에서 500,000원 이상 확인
+메인 페이지 접속: https://www.daangn.com/kr/
+메인 검색창: 아이폰 17 프로맥스 1TB 입력 → 검색 클릭
+검색 화면 이동 완료: 통합 검색 결과 유지 (카테고리 이동·웹 가격 필터 없음)
+현재 지역 선택: 서울특별시 서초구 서초동
+지역 확인 완료: 서울특별시 서초구 서초동
+통합 검색: 표시 상품 0개 / 500,000원 이상 상세 확인 후보 0개
+상세 확인 후보: 중복 제거 후 24개. 본체·옵션·가격·첫 사진을 확인합니다. 상품 지역은 제외 조건이 아닙니다.
+상세 확인 1/24 / DB 저장 0/80 | 애플 아이폰 17 화이트 256GB 96프로
+저장 1/80: iPhone 17 256GB / 850,000원 | 애플 아이폰 17 화이트 256GB 96프로 | https://www.daangn.com/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%ED%8F%B0-17-%ED%99%94%EC%9D%B4%ED%8A%B8-256gb-96%ED%94%84%EB%A1%9C-crwp71t64c14/
+상세 확인 2/24 / DB 저장 1/80 | 아이폰17 화이트 512GB 풀박스
+저장 2/80: iPhone 17 512GB / 1,090,000원 | 아이폰17 화이트 512GB 풀박스 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-%ED%99%94%EC%9D%B4%ED%8A%B8-512gb-%ED%92%80%EB%B0%95%EC%8A%A4-tqrv3zht3nvz/
+상세 확인 3/24 / DB 저장 2/80 | 아이폰17 화이트컬러 256gb
+저장 3/80: iPhone 17 256GB / 880,000원 | 아이폰17 화이트컬러 256gb | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-%ED%99%94%EC%9D%B4%ED%8A%B8%EC%BB%AC%EB%9F%AC-256gb-78f4np9m3tbt/
+상세 확인 4/24 / DB 저장 3/80 | ‼️‼️애플 아이폰 17 블랙 512기가 단순 개봉 SSSS급‼️‼️
+저장 4/80: iPhone 17 512GB / 1,300,000원 | ‼️‼️애플 아이폰 17 블랙 512기가 단순 개봉 SSSS급‼️‼️ | https://www.daangn.com/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%B8%94%EB%9E%99-512%EA%B8%B0%EA%B0%80-%EB%8B%A8%EC%88%9C-%EA%B0%9C%EB%B4%89-ssss%EA%B8%89-c2upiex156wr/
+상세 확인 5/24 / DB 저장 4/80 | 아이폰 17 256GB
+저장 5/80: iPhone 17 256GB / 850,000원 | 아이폰 17 256GB | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-256gb-v7cxtwi2veie/
+상세 확인 6/24 / DB 저장 5/80 | 아이폰17그린 512 자급제 풀박스
+저장 6/80: iPhone 17 512GB / 970,000원 | 아이폰17그린 512 자급제 풀박스 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017%EA%B7%B8%EB%A6%B0-512-%EC%9E%90%EA%B8%89%EC%A0%9C-%ED%92%80%EB%B0%95%EC%8A%A4-gvwqi8nqivxb/
+상세 확인 7/24 / DB 저장 6/80 | 아이폰 17 화이트 256GB
+저장 7/80: iPhone 17 256GB / 870,000원 | 아이폰 17 화이트 256GB | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%ED%99%94%EC%9D%B4%ED%8A%B8-256gb-k5rin7i1z9iz/
+상세 확인 8/24 / DB 저장 7/80 | 아이폰 17 512GB 블랙 자급제 풀세트
+저장 8/80: iPhone 17 512GB / 1,050,000원 | 아이폰 17 512GB 블랙 자급제 풀세트 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-512gb-%EB%B8%94%EB%9E%99-%EC%9E%90%EA%B8%89%EC%A0%9C-%ED%92%80%EC%84%B8%ED%8A%B8-6gsefdnqgd93/
+상세 확인 9/24 / DB 저장 8/80 | (리퍼 미사용) 아이폰17 256GB 실버
+저장 9/80: iPhone 17 256GB / 1,000,000원 | (리퍼 미사용) 아이폰17 256GB 실버 | https://www.daangn.com/kr/buy-sell/%EB%A6%AC%ED%8D%BC-%EB%AF%B8%EC%82%AC%EC%9A%A9-%EC%95%84%EC%9D%B4%ED%8F%B017-256gb-%EC%8B%A4%EB%B2%84-69qucwg62v5t/
+상세 확인 10/24 / DB 저장 9/80 | 아이폰 17 미스트블루 512GB 풀박스
+저장 10/80: iPhone 17 512GB / 1,000,000원 | 아이폰 17 미스트블루 512GB 풀박스 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%AF%B8%EC%8A%A4%ED%8A%B8%EB%B8%94%EB%A3%A8-512gb-%ED%92%80%EB%B0%95%EC%8A%A4-rfbdjf82xt2k/
+상세 확인 11/24 / DB 저장 10/80 | 아이폰 17 라벤더 256GB
+저장 11/80: iPhone 17 256GB / 940,000원 | 아이폰 17 라벤더 256GB | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%9D%BC%EB%B2%A4%EB%8D%94-256gb-2fo71531g2wu/
+상세 확인 12/24 / DB 저장 11/80 | 아이폰17 512GB 미스트블루 SS급
+저장 12/80: iPhone 17 512GB / 1,180,000원 | 아이폰17  512GB 미스트블루 SS급 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-512gb-%EB%AF%B8%EC%8A%A4%ED%8A%B8%EB%B8%94%EB%A3%A8-ss%EA%B8%89-8gh9u9vuo5xz/
+상세 확인 13/24 / DB 저장 12/80 | 아이폰17 화이트 256자급제 풀박스
+저장 13/80: iPhone 17 256GB / 930,000원 | 아이폰17 화이트 256자급제 풀박스 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-%ED%99%94%EC%9D%B4%ED%8A%B8-256%EC%9E%90%EA%B8%89%EC%A0%9C-%ED%92%80%EB%B0%95%EC%8A%A4-curq7yqduhft/
+상세 확인 14/24 / DB 저장 13/80 | 아이폰17 512g 블랙 배터리92 정상해지 공기계 판매합니다
+저장 14/80: iPhone 17 512GB / 950,000원 | 아이폰17 512g 블랙 배터리92 정상해지 공기계 판매합니다 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-512g-%EB%B8%94%EB%9E%99-%EB%B0%B0%ED%84%B0%EB%A6%AC92-%EC%A0%95%EC%83%81%ED%95%B4%EC%A7%80-%EA%B3%B5%EA%B8%B0%EA%B3%84-%ED%8C%90%EB%A7%A4%ED%95%A9%EB%8B%88%EB%8B%A4-f4w9cun9447y/
+상세 확인 15/24 / DB 저장 14/80 | [자급제/풀박스] 아이폰 17 블랙 256GB 거의 새것 배터리95%
+저장 15/80: iPhone 17 256GB / 950,000원 | [자급제/풀박스] 아이폰 17 블랙 256GB 거의 새것 배터리95% | https://www.daangn.com/kr/buy-sell/%EC%9E%90%EA%B8%89%EC%A0%9C-%ED%92%80%EB%B0%95%EC%8A%A4-%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%B8%94%EB%9E%99-256gb-%EA%B1%B0%EC%9D%98-%EC%83%88%EA%B2%83-%EB%B0%B0%ED%84%B0%EB%A6%AC95-mcqzs6opoxcr/
+상세 확인 16/24 / DB 저장 15/80 | 아이폰17 512 그린 자급제 풀박스
+저장 16/80: iPhone 17 512GB / 970,000원 | 아이폰17 512 그린 자급제 풀박스 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-512-%EA%B7%B8%EB%A6%B0-%EC%9E%90%EA%B8%89%EC%A0%9C-%ED%92%80%EB%B0%95%EC%8A%A4-vwse14fwvsio/
+상세 확인 17/24 / DB 저장 16/80 | 아이폰17 블랙 256 (배터리 92%)
+저장 17/80: iPhone 17 256GB / 1,000,000원 | 아이폰17 블랙 256 (배터리 92%) | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-%EB%B8%94%EB%9E%99-256-%EB%B0%B0%ED%84%B0%EB%A6%AC-92-uko9pfp5vuun/
+상세 확인 18/24 / DB 저장 17/80 | 아이폰17 512GB 미스트블루 미국(카메라무음) 팝니다.
+저장 18/80: iPhone 17 512GB / 1,180,000원 | 아이폰17 512GB 미스트블루 미국(카메라무음) 팝니다. | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-512gb-%EB%AF%B8%EC%8A%A4%ED%8A%B8%EB%B8%94%EB%A3%A8-%EB%AF%B8%EA%B5%AD-%EC%B9%B4%EB%A9%94%EB%9D%BC%EB%AC%B4%EC%9D%8C-%ED%8C%9D%EB%8B%88%EB%8B%A4-y5bn6fwxi1vi/
+상세 확인 19/24 / DB 저장 18/80 | 애플 아이폰 17 블랙 256GB S급.판매
+저장 19/80: iPhone 17 256GB / 840,000원 | 애플 아이폰 17 블랙 256GB S급.판매 | https://www.daangn.com/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%B8%94%EB%9E%99-256gb-s%EA%B8%89-%ED%8C%90%EB%A7%A4-hujro4e8g54g/
+상세 확인 20/24 / DB 저장 19/80 | 아이폰 17 512GB 화이트_새상품 자급제
+저장 20/80: iPhone 17 512GB / 1,600,000원 | 아이폰 17 512GB 화이트_새상품 자급제 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-512gb-%ED%99%94%EC%9D%B4%ED%8A%B8-%EC%83%88%EC%83%81%ED%92%88-%EC%9E%90%EA%B8%89%EC%A0%9C-ug8n6m56uh8e/
+상세 확인 21/24 / DB 저장 20/80 | 아이폰 17 라벤더 256 풀박 s급
+저장 21/80: iPhone 17 256GB / 920,000원 | 아이폰 17 라벤더 256 풀박 s급 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-%EB%9D%BC%EB%B2%A4%EB%8D%94-256-%ED%92%80%EB%B0%95-s%EA%B8%89-miwzoo37fufk/
+상세 확인 22/24 / DB 저장 21/80 | 아이폰 17 512GB 회이트 자급제 미개봉
+저장 22/80: iPhone 17 512GB / 1,550,000원 | 아이폰 17 512GB 회이트 자급제 미개봉 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-17-512gb-%ED%9A%8C%EC%9D%B4%ED%8A%B8-%EC%9E%90%EA%B8%89%EC%A0%9C-%EB%AF%B8%EA%B0%9C%EB%B4%89-zoj3h63416d8/
+상세 확인 23/24 / DB 저장 22/80 | 아이폰17 미스트 블루 256gb 풀박스
+저장 23/80: iPhone 17 256GB / 910,000원 | 아이폰17 미스트 블루 256gb 풀박스 | https://www.daangn.com/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B017-%EB%AF%B8%EC%8A%A4%ED%8A%B8-%EB%B8%94%EB%A3%A8-256gb-%ED%92%80%EB%B0%95%EC%8A%A4-2dpfmrkc2bsz/
+상세 확인 24/24 / DB 저장 23/80 | [삽니다] 아이폰17 프로 프로맥스 최고가 매입합니다!
+상품 제외: 구매 희망 게시글 | [삽니다] 아이폰17 프로 프로맥스 최고가 매입합니다! | https://www.daangn.com/kr/buy-sell/%EC%82%BD%EB%8B%88%EB%8B%A4-%EC%95%84%EC%9D%B4%ED%8F%B017-%ED%94%84%EB%A1%9C-%ED%94%84%EB%A1%9C%EB%A7%A5%EC%8A%A4-%EC%B5%9C%EA%B3%A0%EA%B0%80-%EB%A7%A4%EC%9E%85%ED%95%A9%EB%8B%88%EB%8B%A4-vzhmdjb2tv3y/
+목표 80개, 저장 23개 / 성공 기준 30개 이상: 최소 성공 수량 미달. 서초동 검색 결과의 인근 매물도 포함하며, 다른 모델이나 중복으로 수량을 채우지 않습니다.
+LLM: 총 23개 / 완료 0개 유지 / 남은 23개
+LLM 분석: 1/23 (통신 대기 120초)
+LLM 분석: 2/23 (통신 대기 120초)
+LLM 분석: 3/23 (통신 대기 120초)

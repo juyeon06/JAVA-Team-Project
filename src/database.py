@@ -4,9 +4,28 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 import sqlite3
 
+from .conditions import UNMENTIONED_REASON
 from .targets import TOTAL_LIMIT
 
 MIN_REFERENCE_COUNT = 3  # 최소 계산 정책. 표본 3개가 통계적 신뢰도를 보장하지는 않습니다.
+DB_VERSION = 4
+
+DEFECT_TABLE = f"""
+CREATE TABLE IF NOT EXISTS {{table}} (
+    product_id INTEGER NOT NULL REFERENCES products(product_id) ON DELETE CASCADE,
+    defect_type TEXT NOT NULL CHECK(defect_type IN ('screen_damage','camera_damage','scratch')),
+    presence TEXT NOT NULL CHECK(presence IN ('present','absent','unknown','not_applicable')),
+    estimated_discount_percent REAL CHECK(estimated_discount_percent BETWEEN 0 AND 100),
+    evidence TEXT,
+    reason TEXT NOT NULL,
+    PRIMARY KEY(product_id, defect_type),
+    CHECK(presence='present'
+        OR (presence='absent' AND estimated_discount_percent IS NOT NULL AND estimated_discount_percent=0)
+        OR (presence IN ('unknown','not_applicable') AND estimated_discount_percent IS NULL)),
+    CHECK(presence NOT IN ('present','absent') OR (evidence IS NOT NULL AND length(trim(evidence))>0)
+        OR (presence='absent' AND evidence IS NULL AND reason='{UNMENTIONED_REASON}'))
+);
+"""
 
 SCHEMA = f"""
 CREATE TABLE IF NOT EXISTS run (
@@ -46,20 +65,7 @@ CREATE TABLE IF NOT EXISTS products (
 CREATE TRIGGER IF NOT EXISTS product_limit BEFORE INSERT ON products
 WHEN (SELECT COUNT(*) FROM products) >= (SELECT target_count FROM run WHERE id=1)
 BEGIN SELECT RAISE(ABORT, 'product limit reached'); END;
-CREATE TABLE IF NOT EXISTS defects (
-    product_id INTEGER NOT NULL REFERENCES products(product_id) ON DELETE CASCADE,
-    defect_type TEXT NOT NULL CHECK(defect_type IN ('screen_damage','camera_damage','scratch')),
-    presence TEXT NOT NULL CHECK(presence IN ('present','absent','unknown','not_applicable')),
-    estimated_discount_percent REAL CHECK(estimated_discount_percent BETWEEN 0 AND 100),
-    evidence TEXT,
-    reason TEXT NOT NULL,
-    PRIMARY KEY(product_id, defect_type),
-    CHECK(presence='present'
-        OR (presence='absent' AND estimated_discount_percent IS NOT NULL AND estimated_discount_percent=0)
-        OR (presence IN ('unknown','not_applicable') AND estimated_discount_percent IS NULL)),
-    CHECK(presence NOT IN ('present','absent') OR (evidence IS NOT NULL AND length(trim(evidence))>0))
-);
-"""
+""" + DEFECT_TABLE.format(table='defects')
 
 PRICE_SCHEMA = """
 CREATE TABLE IF NOT EXISTS category_prices (
@@ -138,10 +144,10 @@ def connect(path, *, create=False):
         db.executescript(SCHEMA)
         db.execute("PRAGMA application_id=1145523761")
         enable_price_analysis(db)
-    elif (db.execute("PRAGMA user_version").fetchone()[0] not in (1, 2, 3)
+    elif (db.execute("PRAGMA user_version").fetchone()[0] not in range(1, DB_VERSION + 1)
           or db.execute("PRAGMA application_id").fetchone()[0] != 1145523761):
         db.close()
-        raise ValueError("지원하는 DgnCrawl DB가 아닙니다 (버전 1~3 필요).")
+        raise ValueError(f"지원하는 DgnCrawl DB가 아닙니다 (버전 1~{DB_VERSION} 필요).")
     # DELETE journal: 프로그램 종료 후 DB 하나만 전달할 수 있습니다.
     db.execute("PRAGMA journal_mode=DELETE")
     return db
@@ -154,8 +160,10 @@ def initialize(db, target_count):
 
 
 def enable_price_analysis(db):
-    """원본 상품/하자를 유지하고 v1/v2 계산 스키마를 정상품 중앙값 방식(v3)으로 확장합니다."""
+    """구버전의 하자와 가격 테이블을 현재 스키마로 원자적으로 이전합니다."""
     version = db.execute('PRAGMA user_version').fetchone()[0]
+    if version == DB_VERSION:
+        return
     columns = {row[1] for row in db.execute('PRAGMA table_info(category_prices)')}
     additions = {
         'healthy_product_count': 'INTEGER NOT NULL DEFAULT 0',
@@ -167,11 +175,21 @@ def enable_price_analysis(db):
     if columns:
         migration = '\n'.join(f'ALTER TABLE category_prices ADD COLUMN {name} {definition};'
                               for name, definition in additions.items() if name not in columns)
+    if 1 <= version < 4:
+        migration += '''
+            DROP VIEW IF EXISTS gui_products;
+            DROP VIEW IF EXISTS defect_averages;
+        ''' + DEFECT_TABLE.format(table='defects_v4') + '''
+            INSERT INTO defects_v4 (product_id,defect_type,presence,estimated_discount_percent,evidence,reason)
+                SELECT product_id,defect_type,presence,estimated_discount_percent,evidence,reason FROM defects;
+            DROP TABLE defects;
+            ALTER TABLE defects_v4 RENAME TO defects;
+        '''
     # 구 방식의 계산값을 중앙값 계산 결과로 오해하지 않도록 파생 데이터만 비웁니다.
     clear = 'DELETE FROM product_price_analysis; DELETE FROM category_prices;' if version < 3 else ''
     try:
         db.executescript('BEGIN IMMEDIATE;\n' + PRICE_SCHEMA + migration + clear + PRICE_VIEWS
-                         + '\nPRAGMA user_version=3;\nCOMMIT;')
+                         + f'\nPRAGMA user_version={DB_VERSION};\nCOMMIT;')
     except BaseException:
         db.rollback()
         raise
@@ -227,7 +245,7 @@ def _refresh_prices(db):
         elif product['price_krw'] <= 0:
             status, reason = 'invalid_reference', '양수인 상품 가격이 필요함'
         elif product['absent_count'] == 3:
-            status, discount, reason = 'no_defect', 0.0, '세 하자가 모두 없음으로 확인되어 하자 감가율은 0%'
+            status, discount, reason = 'no_defect', 0.0, '판매글 기준 세 하자 모두 없음(미기재 포함)으로 하자 감가율은 0%'
         elif not present:
             status, reason = 'unknown', '확인된 하자가 없고 불명 항목이 있어 감가율 미산정'
         elif reference_count < MIN_REFERENCE_COUNT:
@@ -241,7 +259,7 @@ def _refresh_prices(db):
                 reason += ' / 기준가보다 비싸 감가율은 0%; 음수 가격 차이율은 별도 보관'
         db.execute('INSERT INTO product_price_analysis VALUES(?,?,?,?,?,?,?,?)',
                    (product['product_id'], present, raw, discount, status, reason,
-                    'healthy-median-v1', stamp))
+                    'healthy-median-v2-unmentioned-absent', stamp))
 
 
 def refresh_prices(db):

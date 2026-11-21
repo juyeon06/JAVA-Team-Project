@@ -1,7 +1,7 @@
 # DgnCrawl DB — Java 팀원 전달용
 
 SQLite 파일: `DgnCrawl/crawl_data/실행시각/products.db`.
-현재 새 DB는 `PRAGMA user_version=3`입니다. v1/v2 DB는 `--recalculate DB경로`로 계산 테이블/뷰를 확장할 수 있습니다.
+현재 새 DB는 `PRAGMA user_version=4`입니다. v1~v3 DB는 `--recalculate DB경로`로 새 판정 기준을 적용할 수 있습니다.
 이 명령은 상품·원문·이미지를 유지하고 기존 하자 근거를 재검증한 뒤 중앙값 기준으로 계산값을 갱신합니다. LLM 호출은 없습니다.
 새 수집 DB 한 파일은 한 회차이며 상품 최대 80개, 정상 분석 완료 시 하자 기록 최대 240행입니다.
 통합 검색 화면의 목록 가격을 코드에서 검사하여 500,000원 이상인 상품만 상세 확인하며, 저장 전 상세 가격도 검사합니다.
@@ -55,24 +55,26 @@ ORDER BY product_id;
 | 컬럼 | SQLite 형식 | 내용 |
 |---|---|---|
 | product_id | INTEGER | 상품 번호 |
-| defect_type | TEXT | screen_damage=액정 파손, camera_damage=카메라 파손, scratch=스크래치 |
+| defect_type | TEXT | screen_damage=액정 파손, camera_damage=카메라 파손, scratch=스크래치(본체 찍힘 포함) |
 | presence | TEXT | 아래 상태표 참고 |
 | estimated_discount_percent | REAL, NULL 허용 | 구버전 호환 컬럼. 현재 방식은 absent만 0, 나머지 NULL. GUI의 감가율은 product_price_analysis.discount_percent 사용 |
-| evidence | TEXT, NULL 허용 | 제목/본문의 실제 근거 문장 |
+| evidence | TEXT, NULL 허용 | 제목·본문의 실제 인용. 미기재로 저장한 `absent`는 NULL |
 | reason | TEXT | 판단/제외 이유 |
 
 | presence | 표시 | 감가율 |
 |---|---|---|
 | present | 하자 있음 | 하자별 수치 NULL; 상품 전체 수치는 별도 계산 |
-| absent | 하자 없음 명시 | 0 |
-| unknown | 불명확/미기재 | NULL, 계산 제외 |
+| absent | 해당 하자 없음 명시 또는 제목·본문에 해당 하자 미기재 | 0 |
+| unknown | 해당 하자를 언급했으나 애매하거나 판정 근거를 검증할 수 없음 | NULL, 계산 제외 |
 | not_applicable | 해당 부품 없음 | NULL, 계산 제외 |
 
 현재 수집 대상은 아이폰 17 시리즈뿐이며, 모델·용량별 8개 검색어를 사용합니다.
 과거 에어팟 DB에는 충전 옵션과 not_applicable 상태가 남아 있을 수 있습니다.
-unknown을 absent로 처리하면 안 됩니다.
+GUI에서 `scratch_status`의 표시 이름은 **스크래치·찍힘**입니다. 생활 기스만 명시되면 `absent`이며 원문과 사유는 `evidence`, `reason`에 남습니다. 작은 찍힘이라도 본체에 확인되면 `present`입니다. 액정·카메라 상태는 따로 판단합니다.
+판매글에 “스크래치 있어요”만 적혔다면 스크래치는 `present`, 액정·카메라 파손은 각각 `absent`입니다.
+GUI에서 미기재를 따로 표시하려면 `defects.presence='absent' AND evidence IS NULL`을 사용하세요. 이 행의 `reason`은 `제목·본문에 해당 하자 미기재로 없음 처리`입니다. 상태 자체가 애매한 `unknown`은 GUI에서도 불명으로 표시합니다.
 감가율은 상품 전체에 하나만 계산합니다. 판매 가격에서 이 비율을 다시 차감하지 마세요.
-기준은 같은 모델·용량에서 세 하자가 모두 없음으로 확인된 상품들의 가격 중앙값입니다.
+기준은 같은 모델·용량에서 세 하자가 모두 `absent`인 상품들의 가격 중앙값이며 미기재로 판정한 매물도 포함합니다.
 판매글과 LLM에 따른 판단을 검증한 결과이며 실물 검사는 아닙니다.
 
 ## category_prices — 모델·용량별 가격 기준
@@ -104,7 +106,7 @@ unknown을 absent로 처리하면 안 됩니다.
 | discount_percent | 하자 확인 상품은 max(0, 가격 차이율). 복수 하자도 하나의 전체 비율 |
 | valuation_status | 아래 계산 상태 |
 | valuation_reason | 계산/미산정 이유 |
-| formula_version | healthy-median-v1 |
+| formula_version | healthy-median-v2-unmentioned-absent. 미기재가 정상 비교 표본에 포함된 중앙값 기준 |
 | calculated_at | 계산 시각 UTC |
 
 | valuation_status | discount_percent 처리 |
@@ -134,7 +136,7 @@ LLM은 하자 유무만 판단합니다. 기준가/감가율은 Python이 가격
 | crawl_note | TEXT, NULL 허용 | 수량 부족/수집 오류 설명 |
 | analysis_status | TEXT | pending / running / complete / partial / failed |
 | llm_model | TEXT, NULL 허용 | 분석에 사용한 모델 |
-| prompt_version | TEXT, NULL 허용 | 분석 프롬프트 버전 |
+| prompt_version | TEXT, NULL 허용 | 새 분석은 `dgn-three-defects-v5-unmentioned-absent`. `rechecked-with-v5`가 붙으면 구버전 완료분을 로컬에서 재검증하고 새 프롬프트로 재개한 회차. 단독 재계산은 원래 LLM 버전을 보존 |
 | analysis_error | TEXT, NULL 허용 | 회차의 인증/통신/중단 오류 |
 
 `analysis_status='complete'`는 **수집된 상품의 분석이 전부 끝났다는 뜻**입니다.
