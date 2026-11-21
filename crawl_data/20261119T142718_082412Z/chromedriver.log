@@ -1,0 +1,30 @@
+undetected-chromedriver 3.5.5
+SessionNotCreatedException: Message: session not created: cannot connect to chrome at 127.0.0.1:56844
+from session not created: This version of ChromeDriver only supports Chrome version 158
+Current browser version is 157.0.8103.79; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x102e8d3]
+	(No symbol) [0xf1d534]
+	(No symbol) [0xd0d760]
+	(No symbol) [0xd4b613]
+	(No symbol) [0xd4a657]
+	(No symbol) [0xd407b5]
+	(No symbol) [0xd405d6]
+	(No symbol) [0xd89b96]
+	(No symbol) [0xd89377]
+	(No symbol) [0xd7bf56]
+	(No symbol) [0xd4e1b6]
+	(No symbol) [0xd4f0d4]
+	(No symbol) [0x153855e]
+	(No symbol) [0x155161c]
+	(No symbol) [0x11d9402]
+	(No symbol) [0x11e0f63]
+	(No symbol) [0xf2c838]
+	(No symbol) [0xf27338]
+	(No symbol) [0xf274e5]
+	(No symbol) [0xf122f7]
+	(No symbol) [0x76265d49]
+	(No symbol) [0x7760c88b]
+	(No symbol) [0x7760c811]
+

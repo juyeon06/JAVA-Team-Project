@@ -1,0 +1,7 @@
+DB 저장 위치: D:\Download\JAVA-Team-Project-first_complete_crawl\JAVA-Team-Project-first_complete_crawl\crawl_data\20261119T134158_148508Z\products.db
+수집 조건: 통합 검색 / 검색 지역 서초동 (인근 매물 포함) / 목록·상세 가격 500,000원 이상 / 전체 합계 80개
+수집 성공 기준: 30개 이상 (목표 수량까지 수집 시도)
+Chrome 드라이버: undetected-chromedriver 3.5.5
+Chrome 프로필: D:\Download\JAVA-Team-Project-first_complete_crawl\JAVA-Team-Project-first_complete_crawl\browser_profile
+수집 중단: RuntimeError: Chrome 실행 실패. 같은 browser_profile을 사용하는 설정 창이나 다른 수집 실행이 열려 있다면 먼저 종료하세요. 프로필을 삭제하거나 임시 프로필로 전환하지 않습니다. ChromeDriver 원인: session not created: cannot connect to chrome at 127.0.0.1:58585
+from session not created: This version of ChromeDriver only suppo

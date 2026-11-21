@@ -4,6 +4,8 @@ from io import BytesIO
 import json
 from pathlib import Path
 import re
+import subprocess
+import sys
 from urllib.parse import parse_qs, unquote, urljoin, urlparse
 from urllib.request import Request, build_opener
 
@@ -18,6 +20,34 @@ BROWSER_PROFILE_DIR = Path(__file__).resolve().parents[1] / 'browser_profile'
 REGION_LABEL = "지역 선택: 서울특별시 서초구 서초동"
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 SEARCH_WAIT_SECONDS = 25
+
+
+def _chrome_version(browser_path):
+    """실제로 실행할 Chrome 파일의 버전을 읽습니다."""
+    try:
+        if sys.platform == 'win32':
+            import ctypes
+
+            # Windows에서는 chrome.exe를 실행하지 않고 파일의 버전 정보를 읽습니다.
+            buffer = ctypes.create_unicode_buffer(64)
+            size = ctypes.c_uint32(len(buffer))
+            status = ctypes.windll.msi.MsiGetFileVersionW(
+                browser_path, buffer, ctypes.byref(size), None, None,
+            )
+            if status:
+                raise ctypes.WinError(status)
+            output = buffer.value
+        else:
+            output = subprocess.check_output(
+                [browser_path, '--version'], text=True, errors='replace', timeout=10,
+            )
+    except (OSError, subprocess.SubprocessError) as error:
+        raise RuntimeError(f'Chrome 버전을 확인할 수 없습니다 ({browser_path}): {error}') from error
+
+    match = re.search(r'\b[1-9]\d*(?:\.\d+){3}\b', output)
+    if not match:
+        raise RuntimeError(f'Chrome 버전 번호를 찾을 수 없습니다 ({browser_path}).')
+    return match.group()
 
 
 def start_chrome(log_path, *, headless=False, report=print):
@@ -51,7 +81,15 @@ def start_chrome(log_path, *, headless=False, report=print):
     log_path.parent.mkdir(parents=True, exist_ok=True)
     log_path.write_text(f'undetected-chromedriver {uc.__version__}\n', encoding='utf-8')
     try:
+        browser_path = uc.find_chrome_executable()
+        if not browser_path:
+            raise RuntimeError('Chrome 실행 파일을 찾을 수 없습니다. Chrome 설치 여부를 확인하세요.')
+        browser_version = _chrome_version(browser_path)
+        browser_major = int(browser_version.split('.', 1)[0])
+        report(f'설치된 Chrome {browser_version} / 요청할 ChromeDriver 주 버전 {browser_major}')
         driver = uc.Chrome(
+            browser_executable_path=browser_path,
+            version_main=browser_major,
             options=options,
             user_data_dir=str(BROWSER_PROFILE_DIR),
             headless=headless,
@@ -62,10 +100,12 @@ def start_chrome(log_path, *, headless=False, report=print):
         with log_path.open('a', encoding='utf-8') as log:
             log.write(f'{type(error).__name__}: {error}\n')
         if isinstance(error, SessionNotCreatedException):
+            reason = error.msg or str(error)
+            hint = ''
+            if 'user data directory is already in use' in reason.lower():
+                hint = '같은 browser_profile을 사용하는 설정 창이나 다른 수집 실행을 먼저 종료하세요. '
             raise RuntimeError(
-                'Chrome 실행 실패. 같은 browser_profile을 사용하는 설정 창이나 다른 수집 실행이 '
-                '열려 있다면 먼저 종료하세요. 프로필을 삭제하거나 임시 프로필로 전환하지 않습니다. '
-                f'ChromeDriver 원인: {error.msg[:400]}'
+                f'Chrome 실행 실패. {hint}ChromeDriver 원인: {reason[:400]}'
             ) from error
         raise
     with log_path.open('a', encoding='utf-8') as log:
