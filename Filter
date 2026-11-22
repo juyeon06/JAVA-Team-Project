@@ -8,17 +8,17 @@ import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class main_filter extends JFrame {
+public class Filter extends JFrame {
 
     public static final String DAANGN = "당근마켓";
-    public static final String BUNJANG = "번개장터";
+    
 
     private static final Path FILE = Paths.get("filter.dat");
 
     private final JCheckBox daangn = new JCheckBox(DAANGN);
-    private final JCheckBox bunjang = new JCheckBox(BUNJANG);
+    
 
-    public main_filter() {
+    public Filter() {
         super("플랫폼 선택");
 
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -26,13 +26,13 @@ public class main_filter extends JFrame {
         List<String> sel = loadSelected();
 
         daangn.setSelected(sel.contains(DAANGN));
-        bunjang.setSelected(sel.contains(BUNJANG));
+      
 
         JPanel boxes = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 14));
 
         boxes.add(new JLabel("검색 대상 플랫폼:"));
         boxes.add(daangn);
-        boxes.add(bunjang);
+       
 
         JButton save = new JButton("저장");
         JButton cancel = new JButton("취소");
@@ -76,9 +76,7 @@ public class main_filter extends JFrame {
             list.add(DAANGN);
         }
 
-        if (bunjang.isSelected()) {
-            list.add(BUNJANG);
-        }
+      
 
         return list;
     }
@@ -89,7 +87,7 @@ public class main_filter extends JFrame {
         try {
             if (Files.exists(FILE)) {
                 for (String s : Files.readAllLines(FILE, StandardCharsets.UTF_8)) {
-                    if (s.equals(DAANGN) || s.equals(BUNJANG)) {
+                    if (s.equals(DAANGN)) {
                         list.add(s);
                     }
                 }
@@ -99,7 +97,7 @@ public class main_filter extends JFrame {
 
         if (list.isEmpty()) {
             list.add(DAANGN);
-            list.add(BUNJANG);
+            
         }
 
         return list;
@@ -110,11 +108,3 @@ public class main_filter extends JFrame {
             Files.write(FILE, list, StandardCharsets.UTF_8);
         } catch (IOException ignore) {
         }
-    }
-
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() ->
-                new main_filter().setVisible(true)
-        );
-    }
-}
