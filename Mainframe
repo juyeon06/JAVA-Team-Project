@@ -20,19 +20,22 @@ import java.util.Map;
  * 플랫폼별 가격 비교표와 전체 매물 목록(출처 플랫폼 표시)을 보여줌
  * 검색 대상 플랫폼은 MAIN_FILTER 가 저장한 선택값을 쓴다.
  */
-public class main_search extends JFrame {
+public class Mainframe extends JFrame {
     private final JTextField field = new JTextField(26);
     private final JLabel platformLabel = new JLabel();
     private final JLabel status = new JLabel("검색어를 입력하세요.");
 
-    private final DefaultTableModel compareModel = new DefaultTableModel(
-            new String[]{"플랫폼", "검색 결과", "평균가", "최저가", "최고가"}, 0) {
-        @Override public boolean isCellEditable(int r, int c) { return false; }
-    };
+   
+    		
+    
     private final DefaultTableModel itemModel = new DefaultTableModel(
-            new String[]{"플랫폼(출처)", "상품명", "가격(원)", "등록일"}, 0) {
+            new String[]{"플랫폼(출처)", "상품명","가격(원)","등록일"}, 0) {
         @Override public boolean isCellEditable(int r, int c) { return false; }
-        @Override public Class<?> getColumnClass(int c) { return c == 2 ? Integer.class : String.class; }
+        @Override 
+        public Class<?> getColumnClass(int c) {
+        	return c == 3 ? Integer.class :
+        		String.class;
+        }
     };
     private final JTable itemTable = new JTable(itemModel);
     private final List<product> shown = new ArrayList<>();
@@ -43,7 +46,7 @@ public class main_search extends JFrame {
         final Map<String, String> errors = new LinkedHashMap<>();
     }
 
-    public main_search() {
+    public Mainframe() {
         super("중고장터 시세확인 - 상품 검색");
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setSize(900, 650);
@@ -60,9 +63,9 @@ public class main_search extends JFrame {
         JButton filterBtn = new JButton("플랫폼 선택");
         JButton recentBtn = new JButton("최근 검색어");
         JButton trendBtn = new JButton("인기 검색어");
-        filterBtn.addActionListener(e -> new main_recent().setVisible(true));
-        recentBtn.addActionListener(e -> new main_recent().setVisible(true));
-        trendBtn.addActionListener(e -> new main_trend().setVisible(true));
+        filterBtn.addActionListener(e -> new Filter().setVisible(true));
+        recentBtn.addActionListener(e -> new Recent().setVisible(true));
+        trendBtn.addActionListener(e -> new Trend().setVisible(true));
         JPanel row2 = new JPanel(new FlowLayout(FlowLayout.LEFT));
         row2.add(filterBtn);
         row2.add(recentBtn);
@@ -77,13 +80,8 @@ public class main_search extends JFrame {
         add(top, BorderLayout.NORTH);
 
         // ----- 중앙: 플랫폼별 가격 비교표 + 전체 매물 목록 -----
-        JTable compareTable = new JTable(compareModel);
-        compareTable.setRowHeight(24);
-        compareTable.getColumnModel().getColumn(0).setCellRenderer(platformRenderer());
-        JScrollPane compareScroll = new JScrollPane(compareTable);
-        compareScroll.setBorder(BorderFactory.createTitledBorder("플랫폼별 가격 비교"));
-        compareScroll.setPreferredSize(new Dimension(0, 120));
-
+        
+      
         itemTable.getColumnModel().getColumn(0).setCellRenderer(platformRenderer());
         itemTable.getColumnModel().getColumn(2).setCellRenderer(new DefaultTableCellRenderer() {
             { setHorizontalAlignment(RIGHT); }
@@ -91,7 +89,7 @@ public class main_search extends JFrame {
                 setText(v instanceof Integer n ? String.format("%,d", n) : String.valueOf(v));
             }
         });
-        itemTable.getColumnModel().getColumn(1).setPreferredWidth(420);
+        itemTable.getColumnModel().getColumn(2).setPreferredWidth(420);
         itemTable.addMouseListener(new MouseAdapter() {
             @Override public void mouseClicked(MouseEvent e) {
                 int row = itemTable.getSelectedRow();
@@ -106,15 +104,15 @@ public class main_search extends JFrame {
 
         JPanel center = new JPanel(new BorderLayout(0, 6));
         center.setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 8));
-        center.add(compareScroll, BorderLayout.NORTH);
+       
         center.add(itemScroll, BorderLayout.CENTER);
         add(center, BorderLayout.CENTER);
-
+ 
         status.setBorder(BorderFactory.createEmptyBorder(0, 10, 8, 10));
         add(status, BorderLayout.SOUTH);
 
         // ----- 이벤트 -----
-        searchBtn.addActionListener(e -> doSearch(field.getText()));
+        searchBtn.addActionListener(e -> doSearch(field.getText()));;
         field.addActionListener(e -> doSearch(field.getText()));
         // MAIN_FILTER 에서 선택을 바꾸고 돌아오면 표시 갱신
         addWindowListener(new WindowAdapter() {
@@ -125,14 +123,14 @@ public class main_search extends JFrame {
 
     /** 최근/인기 검색어 창에서 키워드를 눌렀을 때: 새 검색 창을 열고 바로 검색 */
     public static void open(String keyword) {
-        main_search w = new main_search();
+        Mainframe w = new Mainframe();
         w.setVisible(true);
         w.field.setText(keyword);
         w.doSearch(keyword);
     }
 
     private void showPlatforms() {
-        platformLabel.setText("  검색 대상: " + String.join(", ", main_filter.loadSelected()));
+        platformLabel.setText("  검색 대상: " + String.join(", ", Filter.loadSelected()));
     }
 
     /** 키워드 정리: 특수문자 → 공백, 연속 공백 1칸, 앞뒤 공백 제거. 비어 있으면 IllegalArgumentException */
@@ -155,10 +153,10 @@ public class main_search extends JFrame {
             return;
         }
         field.setText(kw);
-        final List<String> platforms = main_filter.loadSelected();
+        final List<String> platforms = Filter.loadSelected();
         showPlatforms();
-        main_recent.record(kw);
-        main_trend.record(kw);
+        Recent.record(kw);
+        Trend.record(kw);
         status.setText("'" + kw + "' 검색 중... (" + String.join(", ", platforms) + " / 몇 초 걸릴 수 있습니다)");
 
         new SwingWorker<Fetch, Void>() {
@@ -166,14 +164,25 @@ public class main_search extends JFrame {
                 Fetch f = new Fetch();
                 f.order.addAll(platforms);
                 for (String p : platforms) {
+
                     try {
-                        List<product> l = p.equals(main_filter.BUNJANG)
-                                ? BunjangClient.search(kw) : Daangnclient.search(kw);
-                        f.data.put(p, l);
+
+                        List<product> list =
+                                Daangnclient.search(kw);
+
+                        f.data.put(p, list);
+
                     } catch (Exception e) {
-                        f.errors.put(p, e.getMessage() == null ? e.toString() : e.getMessage());
+
+                        f.errors.put(
+                                p,
+                                e.getMessage() == null
+                                        ? e.toString()
+                                        : e.getMessage()
+                        );
                     }
                 }
+
                 return f;
             }
             @Override protected void done() {
@@ -184,75 +193,68 @@ public class main_search extends JFrame {
     }
 
     private void render(String kw, Fetch f) {
-        compareModel.setRowCount(0);
+        
         itemModel.setRowCount(0);
         shown.clear();
 
         List<product> all = new ArrayList<>();
-        Map<String, resultcalc> stats = new LinkedHashMap<>();
+         
 
         for (String pf : f.order) {
             if (f.errors.containsKey(pf)) {
-                compareModel.addRow(new Object[]{pf, "조회 실패: " + f.errors.get(pf), "-", "-", "-"});
+                
                 continue;
             }
             List<product> list = f.data.get(pf);
-            if (list == null || list.isEmpty()) {
-                compareModel.addRow(new Object[]{pf, "검색 결과 없음", "-", "-", "-"});
-                continue;
+            if (list != null) {
+            	all.addAll(list);
             }
-            resultcalc s = resultcalc.calc(list);
-            stats.put(pf, s);
-            compareModel.addRow(new Object[]{pf, list.size() + "건 (분석 " + s.used() + "건)",
-                    fmt(s.avg()) + "원", fmt(s.min()) + "원", fmt(s.max()) + "원"});
-            all.addAll(list);
         }
-
+        
         all.sort(Comparator.comparingInt(product::price));
+        
         for (product p : all) {
-            shown.add(p);
-            itemModel.addRow(new Object[]{p.platform(), p.name(), p.price(), p.dateText()});
+        	shown.add(p);
+        	itemModel.addRow(new Object[] {
+        			p.platform(),
+        			p.region(),
+        			p.name(),
+        			p.price(),
+        			p.dateText()
+        	});
         }
-
-        StringBuilder msg = new StringBuilder();
-        if (stats.isEmpty()) {
-            msg.append("'").append(kw).append("' 검색 결과가 없습니다.");
-        } else {
-            msg.append("'").append(kw).append("' 총 ").append(all.size()).append("건. ");
-            if (stats.size() >= 2) {
-                List<Map.Entry<String, resultcalc>> sorted = new ArrayList<>(stats.entrySet());
-                sorted.sort(Comparator.comparingInt(e -> e.getValue().avg()));
-                var cheap = sorted.get(0);
-                var expensive = sorted.get(sorted.size() - 1);
-                msg.append("평균가 기준 ").append(cheap.getKey()).append("이(가) ")
-                   .append(expensive.getKey()).append("보다 ")
-                   .append(fmt(expensive.getValue().avg() - cheap.getValue().avg())).append("원 저렴합니다. ");
-            } else {
-                msg.append("한 플랫폼의 결과만 있어 비교할 수 없습니다. ");
-            }
-            msg.append("(판매 희망가 기준, 평균/최저/최고는 아웃라이어 제외)");
+                
+        status.setText("'" + kw + "' 검색 결과 : " + all.size() + "건");        
         }
-        status.setText(msg.toString());
-    }
+            
+            
+            
 
     private static String fmt(int n) { return String.format("%,d", n); }
 
-    /** 플랫폼 이름을 색으로 구분: 당근마켓=주황, 번개장터=파랑 */
     private static DefaultTableCellRenderer platformRenderer() {
         return new DefaultTableCellRenderer() {
-            @Override public Component getTableCellRendererComponent(JTable t, Object v, boolean sel,
-                                                                     boolean foc, int r, int c) {
-                Component comp = super.getTableCellRendererComponent(t, v, sel, foc, r, c);
+            @Override
+            public Component getTableCellRendererComponent(
+                    JTable t,
+                    Object v,
+                    boolean sel,
+                    boolean foc,
+                    int r,
+                    int c) {
+            	Component comp =
+                        super.getTableCellRendererComponent(
+                                t, v, sel, foc, r, c);
                 if (!sel) {
-                    comp.setForeground(main_filter.DAANGN.equals(v) ? new Color(220, 110, 20)
-                            : main_filter.BUNJANG.equals(v) ? new Color(30, 100, 220) : Color.BLACK);
+                	comp.setForeground(Color.BLACK);
                 }
+                   
                 return comp;
             }
         };
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new main_search().setVisible(true));
+        SwingUtilities.invokeLater(() -> new Mainframe().setVisible(true));
     }
-}
+};
