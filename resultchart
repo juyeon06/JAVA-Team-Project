@@ -8,14 +8,14 @@ import java.util.*;
 import java.util.List;
 
 /**
- * RESULT_CHART (P2, 선택): 최근 1개월 ~ 3개월 가격 변동 추이 선 그래프
- * 매물의 등록(갱신)일을 주 단위로 묶어 플랫폼별 중앙값(아웃라이어 제외)을 선으로 그림
- * ※ 현재 올라와 있는 매물 기준이며, 실제 거래 완료 가격의 과거 기록은 아님
+ * RESULT_CHART (P2, 선택): 최근 1개월 ~ 3개월 가격 변동 추이 선 그래프.
+ * 매물의 등록(갱신)일을 주 단위로 묶어 플랫폼별 중앙값(아웃라이어 제외)을 선으로 그린다.
+ * ※ 현재 올라와 있는 매물 기준이며, 실제 거래 완료 가격의 과거 기록은 아니다.
  */
 public class resultchart extends JPanel {
     private static final Map<String, Color> COLORS = Map.of(
-            main_filter.DAANGN, new Color(240, 130, 40),
-            main_filter.BUNJANG, new Color(30, 100, 220));
+            Filter.DAANGN, new Color(240, 130, 40));
+            
 
     private final JComboBox<String> period = new JComboBox<>(new String[]{"최근 1개월", "최근 3개월"});
     private final Canvas canvas = new Canvas();
