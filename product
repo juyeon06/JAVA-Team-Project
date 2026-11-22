@@ -5,6 +5,7 @@ import java.time.ZoneId;
 
 public record product(
         String platform,
+        String region,
         String name,
         int price,
         String status,
