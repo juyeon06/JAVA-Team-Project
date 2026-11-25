@@ -10,16 +10,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * MAIN_RECENT  - 최근 검색어
- * 최근에 검색한 키워드 상위 5개를 보여주고, 클릭하면 MAIN_SEARCH 로 바로 검색
- * history.dat 파일에 저장
+ * MAIN_RECENT (P2, 선택) - 최근 검색어
+ * 최근에 검색한 키워드 상위 5개를 보여주고, 클릭하면 MAIN_SEARCH 로 바로 검색한다.
+ * history.dat 파일에 저장한다. (단독 실행 가능: java MAIN_RECENT)
  */
-public class main_recent extends JFrame {
+public class Recent extends JFrame {
     private static final Path FILE = Paths.get("history.dat");
     private static final int KEEP = 20;
     private final JPanel box = new JPanel();
 
-    public main_recent() {
+    public Recent() {
         super("최근 검색어");
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         box.setLayout(new BoxLayout(box, BoxLayout.Y_AXIS));
@@ -48,7 +48,7 @@ public class main_recent extends JFrame {
             JButton b = new JButton(kw);
             b.setAlignmentX(Component.LEFT_ALIGNMENT);
             b.setMaximumSize(new Dimension(Integer.MAX_VALUE, 32));
-            b.addActionListener(e -> main_search.open(kw));
+            b.addActionListener(e -> Mainframe.open(kw));
             box.add(b);
             box.add(Box.createVerticalStrut(6));
         }
@@ -76,6 +76,6 @@ public class main_recent extends JFrame {
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new main_recent().setVisible(true));
+        SwingUtilities.invokeLater(() -> new Recent().setVisible(true));
     }
 }
