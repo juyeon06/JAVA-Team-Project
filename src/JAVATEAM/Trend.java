@@ -16,8 +16,8 @@ import java.util.Map;
 /**
  * MAIN_TREND (P3, 선택) - 인기 검색어 1~10위
  * 검색할 때마다 trend.dat 에 "시각(ms)\t키워드" 를 기록하고,
- * 점수 = 최근 24시간 검색수 + 급상승 가산점(최근 24h - 직전 24h, 음수면 0) 으로 순위를 매김
- * 항목을 클릭하면 MAIN_SEARCH 로 바로 검색
+ * 점수 = 최근 24시간 검색수 + 급상승 가산점(최근 24h - 직전 24h, 음수면 0) 으로 순위를 매긴다.
+ * 항목을 클릭하면 MAIN_SEARCH 로 바로 검색한다. (단독 실행 가능: java MAIN_TREND)
  */
 public class Trend extends JFrame {
     private static final Path FILE = Paths.get("trend.dat");
@@ -32,7 +32,7 @@ public class Trend extends JFrame {
         jlist.addMouseListener(new MouseAdapter() {
             @Override public void mouseClicked(MouseEvent e) {
                 int idx = jlist.locationToIndex(e.getPoint());
-                if (idx >= 0 && idx < keywords.size()) search.open(keywords.get(idx));
+                if (idx >= 0 && idx < keywords.size()) Mainframe.open(keywords.get(idx));
             }
         });
         setLayout(new BorderLayout());
