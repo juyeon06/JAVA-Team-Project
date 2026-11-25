@@ -21,7 +21,15 @@ public class sysbookmark {
                 String[] p = line.split("\t", -1);
                 if (p.length < 6) continue;
                 try {
-                    list.add(new product(p[0], p[1], Integer.parseInt(p[2]), p[3], p[4], Long.parseLong(p[5])));
+                    list.add(new product(
+                    		p[0],
+                    	    p[1],
+                    	    p[2],
+                    	    Integer.parseInt(p[3]),
+                    	    p[4],
+                    	    p[5],
+                    	    Long.parseLong(p[6])
+                    ));
                 } catch (NumberFormatException ignore) { }
             }
         } catch (IOException ignore) { }
@@ -54,7 +62,7 @@ public class sysbookmark {
     public static void showDialog(JFrame owner) {
         JDialog d = new JDialog(owner, "관심 매물 목록", true);
         List<product> list = load();
-        DefaultTableModel m = new DefaultTableModel(new String[]{"플랫폼", "상품명", "가격(원)", "등록일"}, 0) {
+        DefaultTableModel m = new DefaultTableModel(new String[]{"상품명", "가격(원)", "등록일"}, 0) {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         for (product p : list)
