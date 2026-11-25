@@ -68,7 +68,6 @@ public class sysalert {
         List<String> out = new ArrayList<>();
         for (Alert a : load()) {
             List<product> all = new ArrayList<>();
-            try { all.addAll(BunjangClient.search(a.keyword())); } catch (Exception ignore) { }
             try { all.addAll(Daangnclient.search(a.keyword())); } catch (Exception ignore) { }
             if (all.isEmpty()) continue;
 
