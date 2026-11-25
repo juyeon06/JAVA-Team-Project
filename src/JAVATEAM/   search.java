@@ -167,8 +167,7 @@ public class main_search extends JFrame {
                 f.order.addAll(platforms);
                 for (String p : platforms) {
                     try {
-                        List<product> l = p.equals(main_filter.BUNJANG)
-                                ? BunjangClient.search(kw) : Daangnclient.search(kw);
+                        List<product> l = Daangclient.search(kw);
                         f.data.put(p, l);
                     } catch (Exception e) {
                         f.errors.put(p, e.getMessage() == null ? e.toString() : e.getMessage());
