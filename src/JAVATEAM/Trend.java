@@ -19,20 +19,20 @@ import java.util.Map;
  * 점수 = 최근 24시간 검색수 + 급상승 가산점(최근 24h - 직전 24h, 음수면 0) 으로 순위를 매김
  * 항목을 클릭하면 MAIN_SEARCH 로 바로 검색
  */
-public class main_trend extends JFrame {
+public class Trend extends JFrame {
     private static final Path FILE = Paths.get("trend.dat");
     private final DefaultListModel<String> model = new DefaultListModel<>();
     private final JList<String> jlist = new JList<>(model);
     private List<String> keywords = new ArrayList<>();
 
-    public main_trend() {
+    public Trend() {
         super("인기 검색어");
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         jlist.setFont(jlist.getFont().deriveFont(15f));
         jlist.addMouseListener(new MouseAdapter() {
             @Override public void mouseClicked(MouseEvent e) {
                 int idx = jlist.locationToIndex(e.getPoint());
-                if (idx >= 0 && idx < keywords.size()) main_search.open(keywords.get(idx));
+                if (idx >= 0 && idx < keywords.size()) search.open(keywords.get(idx));
             }
         });
         setLayout(new BorderLayout());
@@ -91,6 +91,6 @@ public class main_trend extends JFrame {
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new main_trend().setVisible(true));
+        SwingUtilities.invokeLater(() -> new Trend().setVisible(true));
     }
 }
