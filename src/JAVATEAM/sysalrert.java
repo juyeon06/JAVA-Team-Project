@@ -68,6 +68,7 @@ public class sysalert {
         List<String> out = new ArrayList<>();
         for (Alert a : load()) {
             List<product> all = new ArrayList<>();
+            
             try { all.addAll(Daangnclient.search(a.keyword())); } catch (Exception ignore) { }
             if (all.isEmpty()) continue;
 
@@ -104,7 +105,7 @@ public class sysalert {
 
         add.addActionListener(e -> {
             try {
-                String k = main_search.sanitize(kw.getText());
+                String k = Mainframe.sanitize(kw.getText());
                 int target = Integer.parseInt(price.getText().replace(",", "").trim());
                 if (target <= 0) throw new NumberFormatException();
                 List<Alert> list = load();
