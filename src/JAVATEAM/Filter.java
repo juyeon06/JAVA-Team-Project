@@ -102,3 +102,17 @@ public class Filter extends JFrame {
 
         return list;
     }
+
+    private static void save(List<String> list) {
+        try {
+            Files.write(FILE, list, StandardCharsets.UTF_8);
+        } catch (IOException ignore) {
+        }
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() ->
+                new Filter().setVisible(true)
+        );
+    }
+}
