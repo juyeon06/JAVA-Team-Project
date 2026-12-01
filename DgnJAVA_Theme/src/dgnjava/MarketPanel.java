@@ -14,22 +14,28 @@ import javax.swing.table.TableCellRenderer;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.net.URI;
 import java.nio.file.Path;
 import java.text.NumberFormat;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 
 /** 팀 프로젝트의 JFrame이나 JTabbedPane에도 바로 추가할 수 있는 검색 화면. */
 public final class MarketPanel extends JPanel {
+    private static final String APP_TITLE = "중고장터 하자 감가율 계산기";
+    private static final String STATS_HEADING = "하자 없는 상품의 평균가격: %s  ·  하자 종류별 평균 감가율";
     private static final String SECONDARY_TEXT_STYLE =
             "[light]foreground: #54656d; [dark]foreground: #b7c5cb";
 
     private final JTextField query = new JTextField("아이폰 17 프로 256GB");
     private final JButton search = new JButton("검색");
     private final JButton open = new JButton("선택한 매물 열기");
+    private final JLabel statsHeading = label(STATS_HEADING.formatted("—"), 14, true);
     private final JLabel resultTitle = label("매물", 17, true);
     private final JLabel reference = label("", 13, false);
     private final EnumMap<Defect, StatCard> stats = new EnumMap<>(Defect.class);
@@ -56,7 +62,7 @@ public final class MarketPanel extends JPanel {
     private JPanel searchArea() {
         JPanel form = panel(new BorderLayout(0, 9));
         JPanel heading = panel(new BorderLayout(12, 0));
-        heading.add(label("아이폰 17 시세 비교", 25, true), BorderLayout.CENTER);
+        heading.add(label(APP_TITLE, 25, true), BorderLayout.CENTER);
         JButton theme = new JButton(nextThemeLabel());
         theme.putClientProperty(FlatClientProperties.BUTTON_TYPE, FlatClientProperties.BUTTON_TYPE_ROUND_RECT);
         theme.addPropertyChangeListener("UI", e -> theme.setText(nextThemeLabel()));
@@ -78,7 +84,8 @@ public final class MarketPanel extends JPanel {
         form.add(bar, BorderLayout.CENTER);
 
         JPanel metrics = panel(new BorderLayout(0, 7));
-        metrics.add(label("하자별 평균 감가율  ·  해당 하자가 있는 매물의 전체 감가율 평균", 14, true), BorderLayout.NORTH);
+        statsHeading.setToolTipText("같은 모델·용량의 무하자 매물 평균가격을 천 원 단위로 반올림해 감가율과 감가액을 계산합니다.");
+        metrics.add(statsHeading, BorderLayout.NORTH);
         JPanel strip = panel(new GridLayout(1, Defect.values().length, 10, 0));
         for (Defect defect : Defect.values()) {
             StatCard card = new StatCard(defect.label);
@@ -178,13 +185,12 @@ public final class MarketPanel extends JPanel {
     }
 
     private void applySearch() {
-        MarketSearch.Query filter = MarketSearch.Query.parse(query.getText());
+        String input = query.getText();
+        MarketSearch.Query filter = MarketSearch.Query.parse(input);
         List<Listing> found = all.stream().filter(filter::matches).toList();
         table.clearSelection();
         model.setRows(found);
-        for (Defect defect : Defect.values()) {
-            stats.get(defect).update(MarketSearch.average(found, defect));
-        }
+        updateStats(found, input.isBlank());
         resultTitle.setText("매물 " + found.size() + "개");
         reference.setText("");
         if (found.isEmpty()) {
@@ -192,13 +198,29 @@ public final class MarketPanel extends JPanel {
                     : "검색 결과가 없습니다. 검색어를 비우고 검색하면 전체 매물을 볼 수 있습니다.");
             return;
         }
-        Listing first = found.get(0);
-        boolean sameOption = found.stream().allMatch(x -> x.model().equals(first.model()) && x.storage().equals(first.storage()));
-        String detail = "낮은 가격순";
-        if (sameOption && first.referencePrice() != null) detail += "  ·  기준가 " + won(first.referencePrice());
-        reference.setText(detail);
+        reference.setText("낮은 가격순");
         cards.show(results, "table");
         table.scrollRectToVisible(table.getCellRect(0, 0, true));
+    }
+
+    private void updateStats(List<Listing> found, boolean blankSearch) {
+        if (blankSearch) {
+            statsHeading.setText(STATS_HEADING.formatted("—"));
+            stats.values().forEach(StatCard::showSearchPrompt);
+            return;
+        }
+
+        var prices = found.stream().map(Listing::referencePrice).filter(Objects::nonNull)
+                .distinct().sorted().toList();
+        String price = "표본 없음";
+        if (!prices.isEmpty()) {
+            price = won(prices.get(0));
+            if (prices.size() > 1) price += " ~ " + won(prices.get(prices.size() - 1)) + " (모델·용량별)";
+        }
+        statsHeading.setText(STATS_HEADING.formatted(price));
+        for (Defect defect : Defect.values()) {
+            stats.get(defect).update(MarketSearch.average(found, defect));
+        }
     }
 
     private void showNotice(String text) {
@@ -240,11 +262,19 @@ public final class MarketPanel extends JPanel {
             add(sample, BorderLayout.SOUTH);
         }
 
+        void showSearchPrompt() {
+            value.setFont(value.getFont().deriveFont(13f));
+            value.setText("<html>감가율을 보려면<br>검색어를 입력하세요</html>");
+            sample.setText("");
+        }
+
         void update(MarketSearch.Average data) {
+            value.setFont(value.getFont().deriveFont(18f));
             if (data.present() == 0) {
                 value.setText("표본 없음");
             } else {
-                value.setText(data.percent() == null ? "미산정" : data.percent().toPlainString() + "%");
+                value.setText(data.percent() == null ? "미산정" : data.percent().toPlainString() + "%  ·  "
+                        + won(data.amount()));
             }
             sample.setText("하자 있음 " + data.present() + "개  ·  산정 " + data.priced() + "개");
         }
@@ -267,7 +297,11 @@ public final class MarketPanel extends JPanel {
                 case 1 -> item.title();
                 case 2 -> won(item.price());
                 case 3, 4, 5 -> statusText(item.status(Defect.values()[c - 3]));
-                case 6 -> item.discount() == null ? "미산정" : item.discount().stripTrailingZeros().toPlainString() + "%";
+                case 6 -> {
+                    BigDecimal discount = item.discount();
+                    yield discount == null ? "미산정"
+                            : discount.setScale(2, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString() + "%";
+                }
                 default -> throw new IndexOutOfBoundsException(c);
             };
         }
@@ -294,7 +328,8 @@ public final class MarketPanel extends JPanel {
             meta.setForeground(text);
             title.setText(item.title());
             meta.setText("#" + item.id() + "  ·  " + item.model() + " " + item.storage() + "  ·  " + item.region());
-            setToolTipText(item.title());
+            setToolTipText(item.title() + "  ·  무하자 평균가격 "
+                    + (item.referencePrice() == null ? "표본 없음" : won(item.referencePrice())));
             return this;
         }
     }
@@ -338,7 +373,7 @@ public final class MarketPanel extends JPanel {
         Path database = args.length == 0 ? Path.of("data", "products.db") : Path.of(args[0]);
         SwingUtilities.invokeLater(() -> {
             installTheme();
-            JFrame frame = new JFrame("아이폰 17 시세 비교");
+            JFrame frame = new JFrame(APP_TITLE);
             frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
             frame.setContentPane(new MarketPanel(database));
             frame.setSize(1060, 700);

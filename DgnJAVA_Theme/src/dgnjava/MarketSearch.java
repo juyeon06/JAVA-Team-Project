@@ -63,22 +63,27 @@ final class MarketSearch {
         }
     }
 
-    record Average(int present, int priced, BigDecimal percent) {}
+    record Average(int present, int priced, BigDecimal percent, BigDecimal amount) {}
 
-    // defect_averages 뷰와 같은 기준을 현재 검색 결과에 적용합니다.
+    // 비율은 매물별로 계산한 뒤, 카드에 표시할 때 한 번만 반올림합니다.
     static Average average(List<Listing> matches, Defect defect) {
         int present = 0;
         int priced = 0;
         BigDecimal total = BigDecimal.ZERO;
+        BigDecimal totalWon = BigDecimal.ZERO;
         for (Listing item : matches) {
             if (!"complete".equals(item.analysisStatus()) || !"present".equals(item.status(defect))) continue;
             present++;
-            if ("calculated".equals(item.valuationStatus()) && item.discount() != null) {
-                total = total.add(item.discount());
+            BigDecimal percent = item.discount();
+            if (percent != null) {
+                total = total.add(percent);
+                totalWon = totalWon.add(item.discountAmount());
                 priced++;
             }
         }
         BigDecimal mean = priced == 0 ? null : total.divide(BigDecimal.valueOf(priced), 2, RoundingMode.HALF_UP);
-        return new Average(present, priced, mean);
+        BigDecimal amount = priced == 0 ? null
+                : totalWon.divide(BigDecimal.valueOf(priced), 0, RoundingMode.HALF_UP);
+        return new Average(present, priced, mean, amount);
     }
 }
